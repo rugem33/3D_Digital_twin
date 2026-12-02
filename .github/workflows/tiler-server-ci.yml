@@ -1,0 +1,48 @@
+name: Tiler Server CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Tiler_Server/**"
+      - ".github/workflows/tiler-server-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "Tiler_Server/**"
+      - ".github/workflows/tiler-server-ci.yml"
+
+jobs:
+  test:
+    name: Lint & Test (Tiler_Server)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Tiler_Server
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: Tiler_Server/requirements-dev.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint (ruff - syntax errors & undefined names)
+        run: ruff check app tests --select E9,F
+
+      - name: Unit tests (pytest)
+        run: pytest -v
+
+  docker:
+    name: Docker image build
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Tiler_Server image
+        run: docker build -t tiler-server:ci ./Tiler_Server

@@ -2716,3 +2716,7 @@ iosBuild/usymtoolarm64
 /Assets/_Recovery
 /Assets/Resources
 /Tools/tiles
+
+# Python test cache
+__pycache__/
+.pytest_cache/
