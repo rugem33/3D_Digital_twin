@@ -1,5 +1,7 @@
 # 3D Digital Twin — 모바일 1인칭 3D 지도
 
+[![Tiler Server CI](https://github.com/rugem33/3D_Digital_twin/actions/workflows/tiler-server-ci.yml/badge.svg)](https://github.com/rugem33/3D_Digital_twin/actions/workflows/tiler-server-ci.yml)
+
 **Cesium for Unity 기반 GPS 연동 1인칭 보행자 내비게이션 앱**  
 팀 15조 | Unity 6 LTS (6000.4.1f1) | Cesium for Unity | Android / iOS
 
